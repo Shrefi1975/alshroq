@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0b1f3a;
+  --color-navy-soft: #132d52;
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f5;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-border-subtle: #e2e5e9;
+  --color-accent: #c26d1f;
+  --color-accent-hover: #a85b16;
+  --color-accent-soft: #f7ede2;
+  --font-sans: var(--font-arabic), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-arabic), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle editorial placeholder grid for unprovided photography slots */
+.media-placeholder {
+  background-color: #eef1f4;
+  background-image: linear-gradient(
+      to left,
+      rgba(11, 31, 58, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
