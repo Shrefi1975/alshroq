@@ -120,75 +120,58 @@ export default function HomePage() {
         <ScrollReveal />
         {/* 1. Hero Section */}
         <section className="relative overflow-hidden border-b border-[#e2e5e9] bg-[#0b1f3a] text-white">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to left, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-            aria-hidden="true"
-          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(194,109,31,0.18),transparent_42%),linear-gradient(135deg,#0b1f3a_20%,#112d4c_100%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.035]" style={{ backgroundImage: "linear-gradient(to left, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
           <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
             <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <div className="hidden flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-amber-300 sm:inline-flex">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="lg:col-span-7 lg:pe-8">
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#e59a4a]/25 bg-[#e59a4a]/10 px-3.5 py-2 text-xs font-semibold text-[#f1bd83] sm:px-4">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{companyProfile.headquarters}</span>
-                  <span className="text-white/30">|</span>
-                  <span>توصيل للمملكة وشحن لدول الخليج</span>
+                  <span className="hidden text-white/30 sm:inline" aria-hidden="true">|</span>
+                  <span className="hidden sm:inline">توصيل للمملكة وشحن لدول الخليج</span>
                 </div>
 
-                <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:mt-6 sm:text-5xl lg:leading-[1.18]">
+                <h1 className="mt-6 max-w-2xl text-3xl font-bold leading-[1.35] tracking-tight text-white sm:mt-7 sm:text-5xl sm:leading-[1.3] lg:text-[3.4rem]">
                   طباعة، تصميم، تنفيذ
-                  <span className="mt-2 block text-[#e59a4a] sm:hidden">حلول طباعة ودعاية متكاملة</span>
-                  <span className="mt-2 hidden text-[#e59a4a] sm:block">
-                    كل ما تحتاجونه في عالم الطباعة والدعاية والإعلان
-                  </span>
+                  <span className="mt-2 block text-[#e9a65e] sm:hidden">حلول طباعة ودعاية متكاملة</span>
+                  <span className="mt-2 hidden text-[#e9a65e] sm:block">كل ما تحتاجونه في عالم الطباعة والدعاية والإعلان</span>
                 </h1>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:hidden">نصمم ونطبع وننفذ حلولاً تعكس هوية مشروعك، من التغليف إلى اللوحات والمعارض.</p>
-                <p className="mt-6 hidden max-w-2xl text-base leading-relaxed text-slate-300 sm:block sm:text-lg">
+                <div aria-hidden="true" className="mt-5 h-1 w-14 rounded-full bg-[#e59a4a] sm:mt-6" />
+                <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:hidden">نصمم ونطبع وننفذ حلولاً تعكس هوية مشروعك، من التغليف إلى اللوحات والمعارض.</p>
+                <p className="mt-5 hidden max-w-xl text-base leading-8 text-slate-300 sm:block lg:text-lg">
                   في {companyProfile.name} نقدم حلولاً متكاملة تشمل المطبوعات
                   التجارية، علب المطاعم والحلويات والتغليف، اللوحات والبنرات
                   وأسوار المشاريع، تجهيزات المعارض، والهدايا الدعائية مع خدمات
                   التوريد والتركيب.
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
                   <QuoteButton
                     href="/quote"
                     label="اطلب عرض سعر"
-                    className="w-full px-7 py-3.5 sm:w-auto"
+                    className="min-h-12 flex-1 rounded-xl px-4 py-3.5 shadow-lg shadow-black/10 sm:flex-none sm:px-7"
                   />
                   <WhatsAppButton
                     variant="outline"
                     label="تواصل عبر واتساب"
-                    className="w-full px-7 py-3.5 sm:w-auto"
+                    className="min-h-12 flex-1 rounded-xl px-4 py-3.5 sm:flex-none sm:px-7"
                     message="مرحباً مطابع الشروق العالمية، أرغب في الاستفسار وطلب عرض سعر."
                   />
                 </div>
 
-                <div className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300 sm:flex sm:text-sm">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2
-                      className="h-4 w-4 text-amber-400"
-                      aria-hidden="true"
-                    />
+                <div className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-xs text-slate-300 sm:flex sm:text-sm">
+                  <span className="inline-flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e9a65e]" aria-hidden="true" />
                     تصميم وطباعة وتنفيذ
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2
-                      className="h-4 w-4 text-amber-400"
-                      aria-hidden="true"
-                    />
+                  <span className="inline-flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e9a65e]" aria-hidden="true" />
                     توريد وتركيب اللوحات وأسوار المشاريع
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2
-                      className="h-4 w-4 text-amber-400"
-                      aria-hidden="true"
-                    />
+                  <span className="inline-flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e9a65e]" aria-hidden="true" />
                     توصيل وشحن لجميع المناطق والخليج
                   </span>
                 </div>
