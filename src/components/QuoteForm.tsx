@@ -9,7 +9,7 @@ import {
   Upload,
 } from "lucide-react";
 import { companyProfile } from "@/data/company";
-import { MAX_FILE_SIZE_BYTES } from "@/lib/quote-schema";
+import { ALLOWED_EXTENSIONS, MAX_FILE_SIZE_BYTES } from "@/lib/quote-schema";
 
 interface QuoteFormProps {
   defaultService?: string;
@@ -34,6 +34,7 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
   const [details, setDetails] = useState("");
   const [website, setWebsite] = useState(""); // Honeypot
   const [file, setFile] = useState<File | null>(null);
+  const [invalidFile, setInvalidFile] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<SubmitSuccess | null>(null);
@@ -63,13 +64,22 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
 
   function handleFileChange(selected: File | null) {
     setError(null);
+    setInvalidFile(false);
     if (!selected) {
       setFile(null);
       return;
     }
     if (selected.size > MAX_FILE_SIZE_BYTES) {
+      setInvalidFile(true);
       setError("حجم الملف يتجاوز الحد الأقصى المسموح به (10 ميجابايت).");
       setFile(null);
+      return;
+    }
+    const extension = `.${selected.name.split(".").pop()?.toLowerCase()}`;
+    if (!ALLOWED_EXTENSIONS.some((allowed) => allowed === extension)) {
+      setInvalidFile(true);
+      setFile(null);
+      setError("نوع الملف غير مدعوم. الصيغ المقبولة: PDF, AI, PSD, PNG, JPG, ZIP.");
       return;
     }
     setFile(selected);
@@ -77,6 +87,10 @@ export function QuoteForm({ defaultService = "" }: QuoteFormProps) {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (invalidFile) {
+      setError("يرجى اختيار ملف صالح أو إزالة الملف قبل الإرسال.");
+      return;
+    }
     setError(null);
     setSuccess(null);
     setSubmitting(true);

@@ -28,7 +28,9 @@ import {
 } from "@/components/ContactButtons";
 import { ServiceCard } from "@/components/ServiceCard";
 import { HeroImageSlider } from "@/components/HeroImageSlider";
-import { ProductCard } from "@/components/ProductCard";
+import { FeaturedPortfolio } from "@/components/FeaturedPortfolio";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { QuoteForm } from "@/components/QuoteForm";
 import { CtaSection } from "@/components/CtaSection";
 import { companyProfile } from "@/data/company";
 import { portfolioItems } from "@/data/portfolio";
@@ -115,6 +117,7 @@ export default function HomePage() {
       <Header />
 
       <main>
+        <ScrollReveal />
         {/* 1. Hero Section */}
         <section className="relative overflow-hidden border-b border-[#e2e5e9] bg-[#0b1f3a] text-white">
           <div
@@ -240,7 +243,8 @@ export default function HomePage() {
             </div>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {companyProfile.serviceCategories.map((category) => (
+              {companyProfile.serviceCategories.map((category, index) => (
+                <div key={category.id} data-reveal style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as React.CSSProperties}>
                 <ServiceCard
                   key={category.id}
                   title={category.title}
@@ -249,6 +253,7 @@ export default function HomePage() {
                   accent={category.id === "packaging"}
                   backgroundImage={categoryImages[category.id]}
                 />
+                </div>
               ))}
             </div>
           </div>
@@ -260,7 +265,7 @@ export default function HomePage() {
           className="border-y border-[#e2e5e9] bg-white py-16 sm:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div data-reveal className="grid items-center gap-10 lg:grid-cols-12">
               <div className="grid grid-cols-2 gap-3 lg:col-span-6">
                 <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-2xl border border-[#e2e5e9]">
                   <Image
@@ -338,7 +343,7 @@ export default function HomePage() {
         {/* 4. Featured Section: Signage, Banners & Exhibitions */}
         <section id="signage" className="py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div data-reveal className="grid items-center gap-10 lg:grid-cols-12">
               <div className="order-2 lg:order-1 lg:col-span-6">
                 <span className="inline-block rounded-full bg-[#0b1f3a]/10 px-3.5 py-1 text-xs font-bold text-[#0b1f3a]">
                   الدعاية الخارجية والمعارض
@@ -441,7 +446,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div data-reveal className="mt-10 grid gap-6 lg:grid-cols-2">
               {commercialCat && (
                 <div className="flex flex-col overflow-hidden rounded-2xl border border-[#e2e5e9] bg-white">
                   <div className="relative aspect-[16/9] border-b border-[#e2e5e9]">
@@ -532,18 +537,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredPortfolio.map((item) => (
-                <ProductCard
-                  key={item.id}
-                  category={item.categoryLabel}
-                  title={item.title}
-                  description={item.description}
-                  image={item.image}
-                  alt={item.alt}
-                />
-              ))}
-            </div>
+            <FeaturedPortfolio items={featuredPortfolio} />
           </div>
         </section>
 
@@ -562,19 +556,22 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {workflowSteps.map((step) => {
+            <div className="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-11 hidden border-t-2 border-dashed border-[#c26d1f]/30 lg:block" />
+              {workflowSteps.map((step, index) => {
                 const Icon = step.icon;
                 return (
                   <div
                     key={step.number}
-                    className="rounded-2xl border border-[#e2e5e9] bg-[#faf9f6] p-6"
+                    data-reveal
+                    style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}
+                    className="relative rounded-2xl border border-[#e2e5e9] bg-[#faf9f6] p-6 shadow-sm"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0b1f3a] text-white">
+                      <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b1f3a] text-white shadow-lg">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="text-2xl font-bold text-[#c26d1f]/40">
+                      <span className="text-4xl font-bold text-[#c26d1f]/40">
                         {step.number}
                       </span>
                     </div>
@@ -632,6 +629,17 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="home-quote" className="border-t border-[#e2e5e9] bg-[#f1f3f5]/70 py-16 sm:py-24">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-4" data-reveal>
+              <span className="text-sm font-bold text-[#c26d1f]">لنبدأ مشروعك</span>
+              <h2 className="mt-3 text-2xl font-bold text-[#0b1f3a] sm:text-4xl">اطلب عرض سعر لمشروعك</h2>
+              <p className="mt-4 leading-relaxed text-slate-600">شاركنا تفاصيل طلبك وأرفق ما يساعدنا على فهم احتياجاتك. سيتم تسجيل طلبك في نظام استقبال الطلبات.</p>
+            </div>
+            <div className="lg:col-span-8" data-reveal><QuoteForm /></div>
           </div>
         </section>
 
