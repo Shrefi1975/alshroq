@@ -9,7 +9,7 @@ import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { companyProfile } from "@/data/company";
 
 export const metadata: Metadata = {
-  title: "عن الشركة",
+  title: "من نحن",
   description:
     "تعرف على مطابع الشروق العالمية، مقرها الرئيسي في الرياض، ومجالات تخصصها في الطباعة والتصميم والتنفيذ والتوريد والتركيب.",
 };
@@ -23,7 +23,8 @@ export default function AboutPage() {
           badge="نبذة عن المنشأة"
           title={companyProfile.name}
           description={companyProfile.tagline}
-          currentLabel="عن الشركة"
+          currentLabel="من نحن"
+          backgroundImage="/images/exhibitions/flawless-event-backdrop.jpeg"
         />
 
         <section className="py-14 sm:py-20">

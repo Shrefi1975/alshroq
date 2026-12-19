@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
@@ -6,6 +7,7 @@ interface PageHeaderProps {
   title: string;
   description: string;
   currentLabel: string;
+  backgroundImage?: string;
 }
 
 export function PageHeader({
@@ -13,10 +15,29 @@ export function PageHeader({
   title,
   description,
   currentLabel,
+  backgroundImage,
 }: PageHeaderProps) {
   return (
-    <section className="border-b border-[#e2e5e9] bg-[#0b1f3a] py-14 text-white sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden border-b border-[#e2e5e9] bg-[#0b1f3a] py-14 text-white sm:py-20">
+      {backgroundImage && (
+        <>
+          <Image
+            src={backgroundImage}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-35"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0b1f3a]/90 via-[#0b1f3a]/78 to-[#0b1f3a]/88"
+            aria-hidden="true"
+          />
+        </>
+      )}
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="مسار التنقل"
           className="mb-5 flex items-center gap-1.5 text-xs text-slate-300"
@@ -29,14 +50,14 @@ export function PageHeader({
         </nav>
 
         {badge && (
-          <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold text-amber-300">
+          <span className="inline-block rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-amber-300 backdrop-blur-sm">
             {badge}
           </span>
         )}
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
           {description}
         </p>
       </div>

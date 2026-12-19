@@ -23,6 +23,7 @@ export default function PortfolioPage() {
           title="معرض الأعمال"
           description={`نماذج مصنفة من أعمال ${companyProfile.name} في التغليف، المطبوعات التجارية، اللوحات الإعلانية، تجهيزات المعارض، والملابس والهدايا الدعائية.`}
           currentLabel="معرض الأعمال"
+          backgroundImage="/images/exhibitions/kia-event-wall.jpeg"
         />
 
         <section className="py-14 sm:py-20">

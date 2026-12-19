@@ -27,6 +27,7 @@ import {
   WhatsAppButton,
 } from "@/components/ContactButtons";
 import { ServiceCard } from "@/components/ServiceCard";
+import { HeroImageSlider } from "@/components/HeroImageSlider";
 import { ProductCard } from "@/components/ProductCard";
 import { CtaSection } from "@/components/CtaSection";
 import { companyProfile } from "@/data/company";
@@ -40,6 +41,16 @@ const categoryIcons: Record<string, typeof Printer> = {
   "exhibition-displays": Store,
   "promotional-gifts": Gift,
   "notebooks-and-other": Layers,
+};
+
+const categoryImages: Record<string, string> = {
+  "commercial-printing": "/images/commercial/saleh-cars-card.jpeg",
+  "personal-printing": "/images/packaging/moonlight-abaya-pack.jpeg",
+  packaging: "/images/packaging/lofty-line-box.jpeg",
+  "signage-and-advertising": "/images/signage/bubble-cafe-illuminated-sign.jpeg",
+  "exhibition-displays": "/images/exhibitions/katkoot-alwadi-booth.jpeg",
+  "promotional-gifts": "/images/gifts/embroidered-cap.jpeg",
+  "notebooks-and-other": "/images/packaging/guess-paper-bags.jpeg",
 };
 
 const workflowSteps = [
@@ -181,16 +192,7 @@ export default function HomePage() {
               {/* Hero Real Product Showcase */}
               <div className="lg:col-span-5">
                 <div className="rounded-3xl border border-white/15 bg-white/5 p-3 backdrop-blur-sm">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
-                    <Image
-                      src="/images/packaging/moonlight-abaya-pack.jpeg"
-                      alt="نماذج أعمال التغليف والمطبوعات من مطابع الشروق العالمية"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
-                      priority
-                    />
-                  </div>
+                  <HeroImageSlider />
                   <div className="mt-3 grid grid-cols-2 gap-3 text-center">
                     <div className="rounded-xl bg-white/5 px-3 py-3">
                       <p className="text-xs text-slate-300">المقر الرئيسي</p>
@@ -245,6 +247,7 @@ export default function HomePage() {
                   items={category.items}
                   icon={categoryIcons[category.id] ?? Printer}
                   accent={category.id === "packaging"}
+                  backgroundImage={categoryImages[category.id]}
                 />
               ))}
             </div>

@@ -29,6 +29,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
           title="طلب عرض سعر"
           description="املأ بيانات طلبك ليتم تجهيز العرض المناسب وفق المواصفات والكميات المطلوبة. نخدم الرياض وجميع أنحاء المملكة ودول الخليج."
           currentLabel="طلب عرض سعر"
+          backgroundImage="/images/packaging/la-touche-ziplock-bag.jpeg"
         />
 
         <section className="py-14 sm:py-20">

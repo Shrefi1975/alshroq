@@ -141,6 +141,7 @@ export default function ServicesPage() {
           title="خدماتنا وحلول الطباعة والإعلان"
           description={companyProfile.tagline}
           currentLabel="خدماتنا"
+          backgroundImage="/images/packaging/kraft-restaurant-box.jpeg"
         />
 
         <section className="py-14 sm:py-20">

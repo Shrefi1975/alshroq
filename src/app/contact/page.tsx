@@ -27,6 +27,7 @@ export default function ContactPage() {
           title="تواصل معنا"
           description="يسعدنا تواصلك معنا للاستفسار عن جميع خدمات الطباعة والدعاية والإعلان وطلب عروض الأسعار."
           currentLabel="تواصل معنا"
+          backgroundImage="/images/signage/truck-wrap-campaign.jpeg"
         />
 
         <section className="py-14 sm:py-20">
