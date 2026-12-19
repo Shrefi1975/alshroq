@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { Expand, X } from "lucide-react";
 import {
   portfolioCategories,
@@ -22,6 +23,7 @@ export function PortfolioGallery() {
 
   return (
     <div>
+      <ScrollReveal />
       {/* Filter Tabs */}
       <div
         role="tablist"
@@ -51,9 +53,11 @@ export function PortfolioGallery() {
 
       {/* Items Grid */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredItems.map((item) => (
+        {filteredItems.map((item, index) => (
           <article
             key={item.id}
+            data-reveal
+            style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as React.CSSProperties}
             className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e2e5e9] bg-white transition-colors hover:border-[#0b1f3a]/30"
           >
             <button
