@@ -27,11 +27,11 @@ export function PageHeader({
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-35"
+            className="object-cover opacity-85"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0b1f3a]/90 via-[#0b1f3a]/78 to-[#0b1f3a]/88"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0b1f3a]/95 via-[#0b1f3a]/75 to-[#0b1f3a]/45"
             aria-hidden="true"
           />
         </>
