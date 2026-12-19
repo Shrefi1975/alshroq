@@ -46,12 +46,19 @@ export const metadata: Metadata = {
     description: `${companyProfile.tagline} المقر الرئيسي: ${companyProfile.headquarters}. ${companyProfile.serviceScope}`,
     images: [
       {
-        url: "/images/packaging/moonlight-abaya-pack.jpeg",
+        url: "/images/brand/social-share.jpg",
         width: 1200,
-        height: 900,
-        alt: companyProfile.name,
+        height: 630,
+        type: "image/jpeg",
+        alt: `شعار ${companyProfile.name}`,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${companyProfile.name} | طباعة، تصميم، تنفيذ`,
+    description: `${companyProfile.tagline} المقر الرئيسي: ${companyProfile.headquarters}. ${companyProfile.serviceScope}`,
+    images: [{ url: "/images/brand/social-share.jpg", alt: `شعار ${companyProfile.name}` }],
   },
   robots: {
     index: true,

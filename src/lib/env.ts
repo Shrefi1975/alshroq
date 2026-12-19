@@ -2,7 +2,11 @@
  * قراءة متغيرات البيئة بشكل آمن دون فرض قيم افتراضية وهمية لبيانات التواصل.
  */
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  // Netlify supplies URL for the published site and DEPLOY_PRIME_URL for previews.
+  const netlifyUrl = process.env.NETLIFY
+    ? (process.env.CONTEXT === "production" ? process.env.URL : process.env.DEPLOY_PRIME_URL || process.env.URL)
+    : undefined;
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || netlifyUrl?.trim();
   if (!raw) return "http://localhost:3000";
   return raw.startsWith("http://") || raw.startsWith("https://")
     ? raw
