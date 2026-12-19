@@ -129,24 +129,26 @@ export default function HomePage() {
             }}
             aria-hidden="true"
           />
-          <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+            <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-amber-300">
+                <div className="hidden flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-amber-300 sm:inline-flex">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{companyProfile.headquarters}</span>
                   <span className="text-white/30">|</span>
                   <span>توصيل للمملكة وشحن لدول الخليج</span>
                 </div>
 
-                <h1 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:leading-[1.18]">
+                <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:mt-6 sm:text-5xl lg:leading-[1.18]">
                   طباعة، تصميم، تنفيذ
-                  <span className="mt-2 block text-[#e59a4a]">
+                  <span className="mt-2 block text-[#e59a4a] sm:hidden">حلول طباعة ودعاية متكاملة</span>
+                  <span className="mt-2 hidden text-[#e59a4a] sm:block">
                     كل ما تحتاجونه في عالم الطباعة والدعاية والإعلان
                   </span>
                 </h1>
 
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:hidden">نصمم ونطبع وننفذ حلولاً تعكس هوية مشروعك، من التغليف إلى اللوحات والمعارض.</p>
+                <p className="mt-6 hidden max-w-2xl text-base leading-relaxed text-slate-300 sm:block sm:text-lg">
                   في {companyProfile.name} نقدم حلولاً متكاملة تشمل المطبوعات
                   التجارية، علب المطاعم والحلويات والتغليف، اللوحات والبنرات
                   وأسوار المشاريع، تجهيزات المعارض، والهدايا الدعائية مع خدمات
@@ -167,7 +169,7 @@ export default function HomePage() {
                   />
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300 sm:text-sm">
+                <div className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300 sm:flex sm:text-sm">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2
                       className="h-4 w-4 text-amber-400"
@@ -242,7 +244,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {companyProfile.serviceCategories.map((category, index) => (
                 <div key={category.id} data-reveal style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as React.CSSProperties}>
                 <ServiceCard
@@ -251,6 +253,7 @@ export default function HomePage() {
                   items={category.items}
                   icon={categoryIcons[category.id] ?? Printer}
                   accent={category.id === "packaging"}
+                  compactOnMobile
                   backgroundImage={categoryImages[category.id]}
                 />
                 </div>
@@ -356,13 +359,14 @@ export default function HomePage() {
                   احتياجات الشركات والمشاريع والفعاليات والمعارض.
                 </p>
 
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4">
                   {signageCat && (
-                    <div className="rounded-2xl border border-[#e2e5e9] bg-white p-5">
+                    <div className="rounded-2xl border border-[#e2e5e9] bg-white p-3 sm:p-5">
                       <h3 className="text-sm font-bold text-[#0b1f3a]">
                         {signageCat.title}
                       </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:hidden">لوحات وبنرات واستكرات وأسوار مشاريع، مع التصميم والتركيب.</p>
+                      <ul className="mt-3 hidden space-y-2 text-sm text-slate-600 sm:block">
                         {signageCat.items.map((item) => (
                           <li key={item} className="flex items-center gap-2">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#c26d1f]" />
@@ -374,11 +378,12 @@ export default function HomePage() {
                   )}
 
                   {exhibitionCat && (
-                    <div className="rounded-2xl border border-[#e2e5e9] bg-white p-5">
+                    <div className="rounded-2xl border border-[#e2e5e9] bg-white p-3 sm:p-5">
                       <h3 className="text-sm font-bold text-[#0b1f3a]">
                         {exhibitionCat.title}
                       </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:hidden">بوب أب ورول أب واستندات ومجسمات وأعلام للفعاليات.</p>
+                      <ul className="mt-3 hidden space-y-2 text-sm text-slate-600 sm:block">
                         {exhibitionCat.items.map((item) => (
                           <li key={item} className="flex items-center gap-2">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#0b1f3a]" />
@@ -446,7 +451,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div data-reveal className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div data-reveal className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-1 sm:gap-6 lg:grid-cols-2">
               {commercialCat && (
                 <div className="flex flex-col overflow-hidden rounded-2xl border border-[#e2e5e9] bg-white">
                   <div className="relative aspect-[16/9] border-b border-[#e2e5e9]">
@@ -454,19 +459,19 @@ export default function HomePage() {
                       src="/images/commercial/saleh-cars-card.jpeg"
                       alt="كروت أعمال مطبوعة"
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      sizes="(max-width: 639px) 50vw, (max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
                   </div>
-                  <div className="p-7">
-                    <h3 className="text-xl font-bold text-[#0b1f3a]">
+                  <div className="p-3 sm:p-7">
+                    <h3 className="text-sm font-bold text-[#0b1f3a] sm:text-xl">
                       {commercialCat.title}
                     </h3>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-3 flex flex-wrap gap-1 sm:mt-4 sm:gap-2">
                       {commercialCat.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-lg border border-[#e2e5e9] bg-[#faf9f6] px-3 py-1.5 text-sm font-medium text-slate-700"
+                          className="rounded-lg border border-[#e2e5e9] bg-[#faf9f6] px-1.5 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-sm font-medium text-slate-700"
                         >
                           {item}
                         </span>
@@ -483,25 +488,25 @@ export default function HomePage() {
                       src="/images/apparel/polo-shirt-branded.jpeg"
                       alt="تيشيرت بولو مطبوع ومطرز بالشعار"
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      sizes="(max-width: 639px) 50vw, (max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
                   </div>
-                  <div className="p-7">
-                    <h3 className="text-xl font-bold text-[#0b1f3a]">
+                  <div className="p-3 sm:p-7">
+                    <h3 className="text-sm font-bold text-[#0b1f3a] sm:text-xl">
                       {giftsCat.title}
                     </h3>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-3 flex flex-wrap gap-1 sm:mt-4 sm:gap-2">
                       {giftsCat.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-lg border border-[#c26d1f]/20 bg-[#f7ede2]/60 px-3 py-1.5 text-sm font-medium text-[#0b1f3a]"
+                          className="rounded-lg border border-[#c26d1f]/20 bg-[#f7ede2]/60 px-1.5 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-sm font-medium text-[#0b1f3a]"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
-                    <p className="mt-4 text-sm text-slate-600">
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:mt-4 sm:text-sm sm:leading-5">
                       متاح أيضاً: النوت بوك، الأختام، كروت الأفراح، وجميع أنواع
                       المطبوعات الأخرى.
                     </p>
@@ -544,7 +549,7 @@ export default function HomePage() {
         {/* 7. Process Section */}
         <section
           id="process"
-          className="border-y border-[#e2e5e9] bg-white py-16 sm:py-24"
+          className="border-y border-[#e2e5e9] bg-white py-10 sm:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
@@ -556,7 +561,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="relative mt-7 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
               <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-11 hidden border-t-2 border-dashed border-[#c26d1f]/30 lg:block" />
               {workflowSteps.map((step, index) => {
                 const Icon = step.icon;
@@ -565,20 +570,20 @@ export default function HomePage() {
                     key={step.number}
                     data-reveal
                     style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}
-                    className="relative rounded-2xl border border-[#e2e5e9] bg-[#faf9f6] p-6 shadow-sm"
+                    className="relative rounded-2xl border border-[#e2e5e9] bg-[#faf9f6] p-3 shadow-sm sm:p-6"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b1f3a] text-white shadow-lg">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl bg-[#0b1f3a] text-white shadow-lg">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="text-4xl font-bold text-[#c26d1f]/40">
+                      <span className="text-2xl font-bold text-[#c26d1f]/40 sm:text-4xl">
                         {step.number}
                       </span>
                     </div>
-                    <h3 className="mt-5 text-lg font-bold text-[#0b1f3a]">
+                    <h3 className="mt-3 text-sm font-bold sm:mt-5 sm:text-lg text-[#0b1f3a]">
                       {step.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {step.description}
                     </p>
                   </div>
